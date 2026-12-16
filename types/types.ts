@@ -32,18 +32,24 @@ export interface ChildRelationship {
 
 export interface BalkanNode {
   id: number;
+  fid: number | null;
+  mid: number | null;
+  pids: number[] | null;
   name: string;
+  nickname: string | null;
   maiden_name: string | null;
-  fid?: number;
-  mid?: number;
-  pids?: number[];
-  gender: string;
-  birth_date?: string;
-  birth_location?: string;
+  gender: string | null;
+  birth_date: string | null;
+  birth_year: string | null;
+  birth_location: string | null;
   is_living: boolean | null;
   death_date: string | null;
+  death_year: string | null;
   death_location: string | null;
-  bio?: string;
+  profession: string | null;
+  studies: string | null;
+  branch: string | null;
+  bio: string | null;
 }
 
 export interface PersonSidePanelProps {

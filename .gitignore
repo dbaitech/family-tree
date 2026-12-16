@@ -1,3 +1,4 @@
 family-tree/data/family.json
 node_modules
 .next
+.env*

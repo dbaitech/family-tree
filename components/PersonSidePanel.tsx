@@ -38,7 +38,13 @@ export default function PersonSidePanel({
         <div className={styles.profile}>
           <div className={styles.avatar}>{person.name.charAt(0)}</div>
 
-          <h1 className={styles.name}>{person.name}</h1>
+          <h1 className={styles.name}>
+            {person.name}
+
+            {person.nickname && (
+              <p className={styles.subtitle}>{(person.nickname)}</p>
+            )}
+          </h1>
 
           {person.maiden_name && (
             <p className={styles.subtitle}>née {person.maiden_name}</p>
@@ -48,32 +54,47 @@ export default function PersonSidePanel({
 
       <main className={styles.content}>
         <section>
-          <h2 className={styles.sectionTitle}>Biography</h2>
+          <h2 className={styles.sectionTitle}>Dates</h2>
 
           <div className={styles.grid}>
-            <Field label="Birth Date" value={person.birth_date} />
+            {person.birth_date && 
+            (<Field label="Birth Date" value={person.birth_date} />)}
+            
+            {person.birth_year && 
+            (<Field label="Birth Year" value={person.birth_year} />)}
 
-            <Field label="Birth Location" value={person.birth_location} />
-
+            {person.birth_location && 
+            (<Field label="Birth Location" value={person.birth_location} />)}
+            
             {!person.is_living && (
               <>
-                <Field label="Death Date" value={person.death_date} />
+                {person.death_date && 
+                (<Field label="Death Date" value={person.death_date} />)}
 
-                <Field label="Death Location" value={person.death_location} />
+                {person.death_year && 
+                (<Field label="Death Year" value={person.death_year} />)}
+                
+                {person.death_location &&
+                (<Field label="Death Location" value={person.death_location} />)}
               </>
             )}
           </div>
         </section>
 
-        {person.bio && (
-          <section>
-            <h2 className={styles.sectionTitle}>Biography</h2>
+        <section>
+          <h2 className={styles.sectionTitle}>Biography</h2>
 
-            <div className={styles.card}>
-              <p className={styles.bio}>{person.bio}</p>
-            </div>
-          </section>
-        )}
+          <div className={styles.grid}>
+            {person.profession && 
+            (<Field label="Profession" value={person.profession} />)}
+            
+            {person.studies && 
+            (<Field label="Studies" value={person.studies} />)}
+
+            {person.bio && 
+            (<Field label="Bio" value={person.bio} />)}
+          </div>
+        </section>
       </main>
     </div>
   );

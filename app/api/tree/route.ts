@@ -1,4 +1,5 @@
 import { pool } from "@/lib/db";
+import { loadFamilyFromExcel } from "@/lib/excelLoader";
 import { NextResponse } from "next/server";
 
 export async function GET() {
@@ -10,22 +11,36 @@ export async function GET() {
     return NextResponse.json(result.rows);
   } catch (err) {
     console.error("DB ERROR:", err);
+  }
 
-    try {
-      // Lazy-load the JSON bundle only on DB failure
-      const demoModule = await import("../../../data/family.json");
-      const demoData = demoModule.default;
+  // Fallback 1: the Excel workbook at FAMILY_EXCEL_PATH
+  try {
+    const excelData = await loadFamilyFromExcel();
 
-      return NextResponse.json(demoData, {
-        headers: { "X-Data-Source": "demo-fallback" },
+    if (excelData) {
+      return NextResponse.json(excelData, {
+        headers: { "X-Data-Source": "excel-fallback" },
       });
-    } catch (importErr) {
-      console.error("Failed to load demo data:", importErr);
-
-      return NextResponse.json(
-        { error: "Database query failed" },
-        { status: 500 }
-      );
     }
+  } catch (excelErr) {
+    console.error("Failed to load Excel data:", excelErr);
+  }
+
+  // Fallback 2: the bundled demo JSON
+  try {
+    // Lazy-load the JSON bundle only when everything else failed
+    const demoModule = await import("../../../data/family.json");
+    const demoData = demoModule.default;
+
+    return NextResponse.json(demoData, {
+      headers: { "X-Data-Source": "demo-fallback" },
+    });
+  } catch (importErr) {
+    console.error("Failed to load demo data:", importErr);
+
+    return NextResponse.json(
+      { error: "Database query failed" },
+      { status: 500 }
+    );
   }
 }
