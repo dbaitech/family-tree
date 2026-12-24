@@ -52,7 +52,7 @@ This will allow the code to know where your family data is stored so it can pars
 Your Excel file should contain the following column headers and an example can be found in `data\family.xlsx`.
 <img width="1849" height="117" alt="image" src="https://github.com/user-attachments/assets/8eccf90a-3862-424e-a952-342534d9184a" />
 
-You can leave most columns blank. However, every person must have an `id` and at least one of `mid`, `fid` or `pids` must be non-blank so that the person can be connected to the tree.
+You can leave most columns blank if needed. However, every person must have an `id` and at least one of `mid`, `fid` or `pids` must be non-blank so that the person can be connected to the tree.
 - mid = Mother ID
 - fid = Father ID
 - pids = Partner IDs
