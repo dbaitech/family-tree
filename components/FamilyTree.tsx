@@ -56,35 +56,6 @@ export default function FamilyTree() {
           levelSeparation: 80,
           siblingSeparation: 30,
 
-          // editForm: {
-          //   readOnly: true,
-          //   generateElementsFromFields: false,
-          //   elements: [
-          //     { type: "textbox", label: "Name", binding: "name" },
-          //     { type: "textbox", label: "Née", binding: "maiden_name" },
-          //     { type: "textbox", label: "Nickname", binding: "nickname" },
-          //     { type: "date", label: "Birth Date", binding: "birth_date" },
-          //     {
-          //       type: "textbox",
-          //       label: "Place of Birth",
-          //       binding: "birth_location",
-          //     },
-          //     { type: "date", label: "Date Deceased", binding: "death_date" },
-          //     {
-          //       type: "textbox",
-          //       label: "Place of Death",
-          //       binding: "death_location",
-          //     },
-          //     { type: "textbox", label: "Biography", binding: "bio" },
-          //   ],
-          //   buttons: {
-          //     edit: null,
-          //     share: null,
-          //     pdf: null,
-          //     remove: null,
-          //   },
-          // },
-
           nodeMouseClick: FamilyTreeJS.action.none,
           template: "myTemplate",
 

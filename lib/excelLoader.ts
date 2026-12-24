@@ -51,7 +51,7 @@ function rowsToNodes(rows: Row[]): BalkanNode[] {
       death_location: str(r.death_location),
       profession: str(r.profession),
       studies: str(r.studies),
-      branch: str(r.branch ?? r.rammura),
+      branch: str(r.branch ?? r.ramura),
       bio: str(r.bio ?? r.short_description),
     });
   }

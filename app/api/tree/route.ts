@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { pool } from "@/lib/db";
 import { loadFamilyFromExcel } from "@/lib/excelLoader";
 import { NextResponse } from "next/server";
@@ -26,7 +28,23 @@ export async function GET() {
     console.error("Failed to load Excel data:", excelErr);
   }
 
-  // Fallback 2: the bundled demo JSON
+  // Fallback 2: the JSON file at FAMILY_JSON_PATH
+  const jsonPath = process.env.FAMILY_JSON_PATH;
+
+  if (jsonPath) {
+    try {
+      // Relative paths resolve from the project root; absolute paths work as-is
+      const raw = await readFile(path.resolve(process.cwd(), jsonPath), "utf-8");
+
+      return NextResponse.json(JSON.parse(raw), {
+        headers: { "X-Data-Source": "json-fallback" },
+      });
+    } catch (jsonErr) {
+      console.error("Failed to load JSON data:", jsonErr);
+    }
+  }
+
+  // Fallback 3: the bundled demo JSON
   try {
     // Lazy-load the JSON bundle only when everything else failed
     const demoModule = await import("../../../data/family.json");
